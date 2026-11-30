@@ -2,8 +2,8 @@ class XdkLatest < Formula
   desc "Ecstasy Development Kit (XDK) - A revolutionary programming language and runtime"
   homepage "https://github.com/xtclang/xvm/"
   url "https://github.com/xtclang/xvm/releases/download/xdk-snapshots/xdk-0.4.4-SNAPSHOT.zip"
-  version "0.4.4-SNAPSHOT.20261129115916"
-  sha256 "6cf9649dec90f98da014c87cb88cf8312e97b18c4adbf39dc0fd76d1ae5a61f4"
+  version "0.4.4-SNAPSHOT.20261130134749"
+  sha256 "d4d35d4fa8a9e547c96f9eccb1e239ed751732258bfb32b03183ab8c4c3b62c4"
   license "Apache-2.0"
   depends_on "openjdk@25"
   
