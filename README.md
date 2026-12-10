@@ -16,10 +16,17 @@ a tap":
 
     brew tap xtclang/xvm
 
-Then, to install or update the XDK, just run the following two commands:
+Then, to install or update the latest XDK release, run:
+
+    brew update
+    brew install xdk
+
+Or, for the latest snapshot, built from the master branch:
 
     brew update
     brew install xdk-latest
+
+The two install the same commands, so only one of them can be installed at a time.
 
 ## License
 
