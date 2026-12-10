@@ -2,10 +2,11 @@ class XdkLatest < Formula
   desc "Ecstasy Development Kit (XDK) - A revolutionary programming language and runtime"
   homepage "https://github.com/xtclang/xvm/"
   url "https://github.com/xtclang/xvm/releases/download/xdk-snapshots/xdk-0.5.1-SNAPSHOT.zip"
-  version "0.5.1-SNAPSHOT.20261210161805"
-  sha256 "3e6833a2edbac497e191849f7f7554c18a456cd880b9cd30ee30fb60b135b2f0"
+  version "0.5.1-SNAPSHOT.20261210162929"
+  sha256 "4265b024a9687880b0c5dbdc746bfe40ec30bdd4081d484bfd43d4cf435773f9"
   license "Apache-2.0"
   depends_on "openjdk@25"
+  conflicts_with "xtclang/xvm/xdk", because: "both install the xec, xcc and xtc commands"
   
   def install
     libexec.install Dir["*"]
