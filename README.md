@@ -40,8 +40,9 @@ Once a formula is installed, `brew upgrade` and `brew reinstall` work with its s
 
 ### `xdk` and `xdk-latest` conflict
 
-Both formulae install the same commands, `xec`, `xcc` and `xtc`, into Homebrew's `bin` directory, so only one of
-them can be installed at a time: with both, the second one's commands would replace the first one's. Each formula
+Both formulae install the same command, `xtc`, into Homebrew's `bin` directory (and its deprecated aliases `xcc` and
+`xec`, while the XDK still ships them), so only one of them can be installed at a time: with both, the second one's
+commands would replace the first one's. Each formula
 therefore declares the other with `conflicts_with`, and Homebrew refuses to install one while the other is
 installed:
 

@@ -8,11 +8,7 @@ xdk build looks like:
 
     /xdk
       /bin
-        xec             // Ecstasy execution (Unix shell script)
-        xcc             // Ecstasy compiler (Unix shell script)
-        xtc             // Ecstasy tools (Unix shell script)
-        xec.bat         // Windows batch file
-        xcc.bat         // Windows batch file
+        xtc             // Ecstasy tools: xtc build, xtc run, ... (Unix shell script)
         xtc.bat         // Windows batch file
       /doc
       /examples
@@ -24,16 +20,10 @@ brew install needs to shift the content down under libexec and create symlinks:
     /xdk
       /0.x.x-SNAPSHOT
         /bin
-          xec             // symlink to ../libexec/bin/xec
-          xcc             // symlink to ../libexec/bin/xcc
-          xtc             // symlink to ../libexec/bin/xtc (optional)
+          xtc             // symlink to ../libexec/bin/xtc
         /libexec
           /bin
-            xec           // Unix shell script
-            xcc           // Unix shell script
             xtc           // Unix shell script
-            xec.bat       // Windows batch file
-            xcc.bat       // Windows batch file
             xtc.bat       // Windows batch file
           /doc
           /examples
@@ -42,16 +32,12 @@ brew install needs to shift the content down under libexec and create symlinks:
 
 the reason is that the contents of /xdk/bin get symlinked into /opt/homebrew/bin
 
-Current formula uses write_env_script to set JAVA_HOME and create wrapper scripts:
+Current formula uses write_env_script to set JAVA_HOME and create a wrapper script:
 
-    %w[xec xcc].each do |cmd|
-      (bin/cmd).write_env_script(libexec/"bin"/cmd, JAVA_HOME: Formula["openjdk@25"].opt_prefix)
-    end
+    (bin/"xtc").write_env_script(libexec/"bin/xtc", JAVA_HOME: Formula["openjdk@25"].opt_prefix)
 
 Alternative approach using bin.install_symlink (if env vars not needed):
 
-    bin.install_symlink "#{libexec}/bin/xec" => "xec"
-    bin.install_symlink "#{libexec}/bin/xcc" => "xcc"
     bin.install_symlink "#{libexec}/bin/xtc" => "xtc"
   
 See:
