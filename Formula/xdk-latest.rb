@@ -1,9 +1,9 @@
 class XdkLatest < Formula
   desc "Ecstasy Development Kit (XDK) - A revolutionary programming language and runtime"
   homepage "https://github.com/xtclang/xvm/"
-  url "https://github.com/xtclang/xvm/releases/download/xdk-snapshots/xdk-0.5.1-SNAPSHOT.zip"
-  version "0.5.1-SNAPSHOT.20261221153221"
-  sha256 "c4bf0ac02989be4d6eb7a7248e9290e677e9edb13af6e60aae6d820d3603bec7"
+  url "https://github.com/xtclang/xvm/releases/download/xdk-snapshots/xdk-0.5.2-SNAPSHOT.zip"
+  version "0.5.2-SNAPSHOT.20261221163218"
+  sha256 "6c37659240a1ff5cb2757008f24f6e03ff54666a30ba973be37fb614c61c92fc"
   license "Apache-2.0"
   depends_on "openjdk@25"
   conflicts_with "xtclang/xvm/xdk", because: "both install the xtc command"
