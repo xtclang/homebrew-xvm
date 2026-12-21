@@ -2,29 +2,24 @@ class XdkLatest < Formula
   desc "Ecstasy Development Kit (XDK) - A revolutionary programming language and runtime"
   homepage "https://github.com/xtclang/xvm/"
   url "https://github.com/xtclang/xvm/releases/download/xdk-snapshots/xdk-0.5.1-SNAPSHOT.zip"
-  version "0.5.1-SNAPSHOT.20261221065018"
-  sha256 "97e1fd1b6e5965ccddf7aa2cf05f59fa01f18b8552cb3bd56a9d6135824d1f85"
+  version "0.5.1-SNAPSHOT.20261221124403"
+  sha256 "3b1b4d15cdde6a5ea30d13e68a0645419663f54628aa1b4c67277593225eea25"
   license "Apache-2.0"
   depends_on "openjdk@25"
-  conflicts_with "xtclang/xvm/xdk", because: "both install the xec, xcc and xtc commands"
+  conflicts_with "xtclang/xvm/xdk", because: "both install the xtc command"
   
   def install
     libexec.install Dir["*"]
     
-    # Install Unix launchers (xec = Ecstasy runner, xcc = Ecstasy compiler, xtc = unified tool)
-    %w[xec xcc xtc].each do |cmd|
-      (bin/cmd).write_env_script(libexec/"bin"/cmd, JAVA_HOME: Formula["openjdk@25"].opt_prefix)
-    end
+    # Install the Unix launcher
+    (bin/"xtc").write_env_script(libexec/"bin/xtc", JAVA_HOME: Formula["openjdk@25"].opt_prefix)
   end
   
   test do
-    # xec without a module prints its usage and exits 1
-    assert_match "Ecstasy runner", shell_output("#{bin}/xec 2>&1", 1)
+    # xtc run without a module prints its usage and exits 1
+    assert_match "Ecstasy runner", shell_output("#{bin}/xtc run 2>&1", 1)
 
-    # xcc reports the XDK's version: 0.5.0 for a release, 0.5.1+SNAPSHOT for the snapshot 0.5.1-SNAPSHOT.<time>
-    assert_match "xdk version #{version.major_minor_patch}", shell_output("#{bin}/xcc --version 2>&1")
-
-    # xtc reports the runtime's version
-    assert_match "Ecstasy", shell_output("#{bin}/xtc --version 2>&1")
+    # xtc reports the XDK's version: 0.5.0 for a release, 0.5.1+SNAPSHOT for the snapshot 0.5.1-SNAPSHOT.<time>
+    assert_match "xdk version #{version.major_minor_patch}", shell_output("#{bin}/xtc --version 2>&1")
   end
 end
